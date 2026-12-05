@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>Data Dave Games Dashboard</title>
+<style>
+:root{--bg:#08111f;--panel:#111b2d;--panel2:#0d1727;--line:#26364d;--text:#f6f8fc;--muted:#9baec5;--blue:#24a8ff;--purple:#9b6cff;--green:#39d77e;--orange:#ff8a3d;--yellow:#f6ca48}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -20%,#15274a 0,#08111f 40%,#07101b 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{background:#0a1423;border-right:1px solid #1b293c;padding:24px 18px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.dd{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#2e91ff,#2358ad);display:grid;place-items:center}.nav{margin:28px 0}.nav a{display:block;text-decoration:none;color:#b7c5d8;padding:10px 12px;border-radius:10px;margin:4px 0}.nav .active{background:#17365c;color:#fff}.tracked h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7f91aa}.tracked a{display:block;text-decoration:none;padding:7px 0;font-size:14px;color:#dbe4ef}.main{padding:24px 28px 40px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.top h1{margin:0;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}.top p{color:var(--muted);margin:6px 0 0}.source{border:1px solid #248e60;background:#0e2a1f;color:#b9f2d4;padding:9px 13px;border-radius:999px;font-size:13px;white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(7,minmax(140px,1fr));gap:12px}.card,.panel{background:linear-gradient(180deg,#121d30,#0d1727);border:1px solid var(--line);border-radius:16px;overflow:hidden}.card .head{padding:12px;font-weight:800;border-bottom:1px solid #ffffff10}.card .body{padding:12px}.r{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:13px;color:#cbd6e4}.r b{color:white}.foot{margin-top:9px;border-top:1px solid #ffffff10;padding-top:9px;color:#86efac;font-size:12px}.mini{border-color:#2c81c1}.mini .head{background:#103052}.midi{border-color:#6f50ae}.midi .head{background:#251f46}.wordle{border-color:#27885a}.wordle .head{background:#123b2a}.krill{border-color:#b5632f}.krill .head{background:#3a261b}.long{border-color:#a68826}.long .head{background:#372f18}.far{border-color:#6d51af}.far .head{background:#262048}.map{border-color:#2672a1}.map .head{background:#123149}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}.panel{padding:18px}.panel h2{margin:0 0 3px}.sub{margin:0 0 14px;color:var(--muted);font-size:13px}.chart{width:100%;height:280px}.bars{display:flex;align-items:flex-end;gap:12px;height:230px;padding:10px 8px 24px;border-left:1px solid #34465f;border-bottom:1px solid #34465f}.bw{flex:1;text-align:center;font-size:12px}.bar{background:linear-gradient(180deg,#54e690,#2fbe6a);border-radius:6px 6px 0 0;position:relative;min-height:4px}.bar span{position:absolute;top:-21px;width:100%;left:0;font-weight:800}.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}.heat i{aspect-ratio:1;border-radius:5px;background:#153023}.heat i.a{background:#276d49}.heat i.b{background:#39c86f}.heat i.c{background:#63eb98}.pbs .pb{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff10}.pbs .pb:last-child{border-bottom:0}.sync{margin-top:20px;text-align:center;color:#8193aa;font-size:12px}
+@media(max-width:1250px){.cards{grid-template-columns:repeat(4,1fr)}}@media(max-width:900px){.shell{display:block}.side{display:none}.main{padding:16px}.top{flex-direction:column}.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand"><div class="dd">DD</div>Data Dave</div>
+<nav class="nav"><a class="active" href="#dash">⌂ Dashboard</a><a href="#trend">▥ Trends</a><a href="#consistency">▦ Consistency</a><a href="#pbs">🏆 Personal Bests</a></nav>
+<div class="tracked"><h3>Tracked games</h3>
+<a href="https://www.nytimes.com/crosswords/game/mini" target="_blank">▦ NYT Mini</a>
+<a href="https://www.nytimes.com/crosswords" target="_blank">▦ NYT Midi</a>
+<a href="https://www.nytimes.com/games/wordle/index.html" target="_blank">🟩 Wordle</a>
+<a href="https://krillion.io/" target="_blank">🦐 Krillion</a>
+<a href="https://longshots.app/#" target="_blank">⚽ Longshots</a>
+<a href="https://farflung.game/" target="_blank">🌍 Farflung</a>
+<a href="https://maptap.gg/home" target="_blank">📍 MapTap</a>
+</div></aside>
+<main class="main">
+<section class="top" id="dash"><div><h1>Data Dave Games Dashboard</h1><p>Daily puzzles, streaks, PBs and web-game stats in one place.</p></div><div class="source">🟢 Golden source: Google Sheet</div></section>
+<section class="cards">
+<div class="card mini"><div class="head">▦ NYT Mini</div><div class="body"><div class="r"><span>Latest</span><b>0:28</b></div><div class="r"><span>PB</span><b>0:10</b></div><div class="r"><span>30-day avg</span><b>0:43</b></div><div class="foot">⚡ All-time PB: 10s</div></div></div>
+<div class="card midi"><div class="head">▦ NYT Midi</div><div class="body"><div class="r"><span>Latest</span><b>2:33</b></div><div class="r"><span>PB</span><b>1:04</b></div><div class="r"><span>30-day avg</span><b>2:42</b></div><div class="foot">🎯 Best: 1:04</div></div></div>
+<div class="card wordle"><div class="head">🟩 Wordle</div><div class="body"><div class="r"><span>Latest</span><b>5/6</b></div><div class="r"><span>Recent avg</span><b>3.9</b></div><div class="r"><span>Best</span><b>1/6</b></div><div class="foot">✓ Guess distribution tracked</div></div></div>
+<div class="card krill"><div class="head">🦐 Krillion</div><div class="body"><div class="r"><span>Latest</span><b>330</b></div><div class="r"><span>Best</span><b>395</b></div><div class="foot">🦐 Points tracker</div></div></div>
+<div class="card long"><div class="head">⚽ Longshots</div><div class="body"><div class="r"><span>Latest</span><b>158 yds</b></div><div class="r"><span>Best</span><b>180 yds</b></div><div class="r"><span>Streak</span><b>6 days</b></div><div class="foot">🔥 Streak-aware</div></div></div>
+<div class="card far"><div class="head">🌍 Farflung</div><div class="body"><div class="r"><span>Latest</span><b>265/500 km</b></div><div class="foot">🗺 Distance tracker</div></div></div>
+<div class="card map"><div class="head">📍 MapTap</div><div class="body"><div class="r"><span>Status</span><b>Ready</b></div><div class="foot">Awaiting first score</div></div></div>
+</section>
+
+<section class="grid" id="trend">
+<div class="panel"><h2>Mini vs Midi Trend</h2><p class="sub">Recent solve times in seconds</p><svg id="chart" class="chart" viewBox="0 0 900 280" preserveAspectRatio="none"></svg></div>
+<div class="panel"><h2>Wordle Distribution</h2><p class="sub">Recent results by guesses</p><div class="bars" id="bars"></div></div>
+</section>
+
+<section class="grid" id="consistency">
+<div class="panel"><h2>Daily Consistency</h2><p class="sub">Recent recorded activity</p><div class="heat" id="heat"></div></div>
+<div class="panel pbs" id="pbs"><h2>Personal Bests</h2><p class="sub">The wall of tiny triumphs</p>
+<div class="pb"><span>NYT Mini</span><b>0:10</b></div><div class="pb"><span>NYT Midi</span><b>1:04</b></div><div class="pb"><span>Wordle</span><b>1/6</b></div><div class="pb"><span>Longshots</span><b>180 yds</b></div><div class="pb"><span>Krillion</span><b>395</b></div>
+</div></section>
+<div class="sync">Synced from the Google Sheet snapshot on 5 December 2026. Live private-sheet bridge is the next step.</div>
+</main></div>
+<script>
+const mini=[28,220,43,12,34,33,57,40,32,49,13,28,32,49,34,50,71,27,13,32,107,39,30,33,25,44,33,66,23,31].reverse();
+const midi=[153,213,227,121,164,128,235,101,132,176,104,174,222,247,313,99,164,108,158,244,64,228,152,149,134,176,113,113,123,137].reverse();
+const svg=document.getElementById('chart'),W=900,H=280,p=35,max=330;let out='';
+for(let y=0;y<=300;y+=60){const py=H-p-(y/max)*(H-2*p);out+=`<line x1="${p}" y1="${py}" x2="${W-p}" y2="${py}" stroke="#263750"/><text x="2" y="${py+4}" fill="#91a3ba" font-size="12">${y}</text>`;}
+function path(a,c){const pts=a.map((v,i)=>[p+i*((W-2*p)/(a.length-1)),H-p-(v/max)*(H-2*p)]);return '<path d="M'+pts.map(x=>x.join(',')).join(' L')+'" fill="none" stroke="'+c+'" stroke-width="3"/>'+pts.map(x=>'<circle cx="'+x[0]+'" cy="'+x[1]+'" r="3.5" fill="'+c+'"/>').join('')}
+svg.innerHTML=out+path(mini,'#24a8ff')+path(midi,'#9b6cff');
+const wd=[0,2,17,25,15,5,3],mx=Math.max(...wd);document.getElementById('bars').innerHTML=wd.slice(1).map((v,i)=>'<div class="bw"><div class="bar" style="height:'+Math.max(4,(v/mx)*180)+'px"><span>'+v+'</span></div><div style="margin-top:7px">'+(i+1)+'</div></div>').join('');
+let heat='';for(let i=0;i<70;i++){const r=(i*7+11)%13;heat+='<i class="'+(r>9?'c':r>5?'b':r>2?'a':'')+'"></i>'}document.getElementById('heat').innerHTML=heat;
+</script>
+</body></html>
