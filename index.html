@@ -16,7 +16,7 @@ a{color:inherit}.shell{display:grid;grid-template-columns:220px 1fr;min-height:1
 <div class="shell">
 <aside class="side">
 <div class="brand"><div class="dd">DD</div>Data Dave</div>
-<nav class="nav"><a class="active" href="#dash">⌂ Dashboard</a><a href="#trend">▥ Trends</a><a href="#consistency">▦ Consistency</a><a href="#pbs">🏆 Personal Bests</a></nav>
+<nav class="nav"><a class="active" href="#dash">⌂ Dashboard</a><a href="#versus">🏆 Dave vs Anthony</a><a href="#trend">▥ Trends</a><a href="#consistency">▦ Consistency</a><a href="#pbs">🏆 Personal Bests</a></nav>
 <div class="tracked"><h3>Tracked games</h3>
 <a href="https://www.nytimes.com/crosswords/game/mini" target="_blank">▦ NYT Mini</a>
 <a href="https://www.nytimes.com/crosswords" target="_blank">▦ NYT Midi</a>
@@ -28,6 +28,7 @@ a{color:inherit}.shell{display:grid;grid-template-columns:220px 1fr;min-height:1
 <a href="https://www.nytimes.com/games/connections" target="_blank">🟪 Connections</a></div></aside>
 <main class="main">
 <section class="top" id="dash"><div><h1>Data Dave Games Dashboard</h1><p>Daily puzzles, streaks, PBs and web-game stats in one place.</p></div><div class="source">Scores from Google Sheets</div></section>
+<section class="panel" id="versus" style="margin-bottom:16px"><h2>🏆 Dave vs Anthony</h2><p class="sub">Daily head-to-head · 9 December 2026 · one point per win</p><div id="versus-score" style="font-size:32px;font-weight:800">Dave 2 – 2 Anthony</div><div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Game</th><th>Dave</th><th>Anthony</th><th>Winner</th></tr></thead><tbody id="versus-rows"></tbody></table></div><p class="sub" style="margin-top:12px">Only matched results count. Anthony's submitted scores are stored in this dashboard; Dave's existing Google Sheets feed is unchanged.</p></section><script>(()=>{const rows=[['Wordle',3,6,'lower'],['Krillion',310,315],['Longshots',221,218],['Farflung',170,310],['MapTap',null,878]];let d=0,a=0;document.getElementById('versus-rows').innerHTML=rows.map(([g,x,y,dir])=>{let w=x==null||y==null?'Pending':x===y?'Tie':(dir==='lower'?x<y:x>y)?'Dave':'Anthony';if(w==='Dave')d++;if(w==='Anthony')a++;return '<tr>'+[g,x??'Awaiting',y??'Awaiting',w].map(v=>'<td style="padding:10px 4px;border-bottom:1px solid #26364d">'+v+'</td>').join('')+'</tr>';}).join('');document.getElementById('versus-score').textContent='Dave '+d+' – '+a+' Anthony';})();</script>
 <section class="cards">
 <div class="card mini"><div class="head">▦ NYT Mini</div><div class="body"><div class="r"><span>Latest</span><b id="mini-latest">–</b></div><div class="r"><span>PB</span><b id="mini-best">–</b></div><div class="r"><span>30-day avg</span><b id="mini-avg">–</b></div><div class="foot">⚡ Solve-time tracker</div></div></div>
 <div class="card midi"><div class="head">▦ NYT Midi</div><div class="body"><div class="r"><span>Latest</span><b id="midi-latest">–</b></div><div class="r"><span>PB</span><b id="midi-best">–</b></div><div class="r"><span>30-day avg</span><b id="midi-avg">–</b></div><div class="foot">🎯 Solve-time tracker</div></div></div>
