@@ -6,6 +6,6 @@ module.exports = async function handler(req,res) {
     const data=await response.json();
     if (!Array.isArray(data.crosswords)||!Array.isArray(data.wordle)||!Array.isArray(data.webGames)) throw Error('Unexpected data format');
     const pick=(r,keys)=>Object.fromEntries(keys.map(k=>[k,r[k]]));
-    res.status(200).json({updatedAt:data.updatedAt,crosswords:data.crosswords.map(r=>pick(r,['date','puzzle','seconds'])),wordle:data.wordle.map(r=>pick(r,['date','attempts'])),webGames:data.webGames.map(r=>pick(r,['date','longshots','krillion','farflung','maptap','connections']))});
+    res.status(200).json({updatedAt:data.updatedAt,crosswords:data.crosswords.map(r=>pick(r,['date','puzzle','seconds'])),wordle:data.wordle.map(r=>pick(r,['date','attempts'])),webGames:data.webGames.map(r=>pick(r,['date','longshots','krillion','farflung','maptap','connections','lowball']))});
   } catch(e) {res.status(502).json({error:'Score source unavailable'});}
 };

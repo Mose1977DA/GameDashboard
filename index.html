@@ -25,7 +25,8 @@ a{color:inherit}.shell{display:grid;grid-template-columns:220px 1fr;min-height:1
 <a href="https://longshots.app/" target="_blank" rel="noopener noreferrer">⚽ Longshots</a>
 <a href="https://farflung.game/" target="_blank" rel="noopener noreferrer">🌍 Farflung</a>
 <a href="https://maptap.gg/home" target="_blank" rel="noopener noreferrer">📍 MapTap</a>
-<a href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">🟪 Connections</a></div></aside>
+<a href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">🟪 Connections</a>
+<a href="https://lowball.clubpark.app/" target="_blank" rel="noopener noreferrer">⚽ Lowball</a></div></aside>
 <main class="main">
 <section class="top" id="dash"><div><h1>Data Dave Games Dashboard</h1><p>Daily puzzles, streaks, PBs and web-game stats in one place.</p></div><div class="source">Scores from Google Sheets</div></section>
 <section class="panel" id="versus" style="margin-bottom:16px"><h2>🏆 Dave vs Anthony</h2><p class="sub">Daily head-to-head · Today · one point per win</p><div id="versus-score" style="font-size:32px;font-weight:800">Loading results…</div><div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Game</th><th>Dave</th><th>Anthony</th><th>Winner</th></tr></thead><tbody id="versus-rows"></tbody></table></div><p class="sub" style="margin-top:12px">Only matched results count. Both players’ scores are loaded live from Google Sheets.</p></section>
@@ -37,7 +38,8 @@ a{color:inherit}.shell{display:grid;grid-template-columns:220px 1fr;min-height:1
 <div class="card long"><div class="head"><a href="https://longshots.app/" target="_blank" rel="noopener noreferrer" aria-label="Play Longshots (opens in a new tab)">⚽ Longshots<span aria-hidden="true">↗</span></a></div><div class="body"><div class="r compare"><span></span><b>Dave</b><b>Anthony</b></div><div class="r compare"><span>Latest</span><b id="long-latest">–</b><b id="anthony-long-latest">–</b></div><div class="r compare"><span>Best</span><b id="long-best">–</b><b id="anthony-long-best">–</b></div><div class="r compare"><span>Logged streak</span><b id="long-streak">–</b><b id="anthony-long-streak">–</b></div><div class="foot">🔥 Consecutive dates recorded</div></div></div>
 <div class="card far"><div class="head"><a href="https://farflung.game/" target="_blank" rel="noopener noreferrer" aria-label="Play Farflung (opens in a new tab)">🌍 Farflung<span aria-hidden="true">↗</span></a></div><div class="body"><div class="r compare"><span></span><b>Dave</b><b>Anthony</b></div><div class="r compare"><span>Latest</span><b id="far-latest">–</b><b id="anthony-far-latest">–</b></div><div class="foot">🗺 Distance tracker</div></div></div>
 <div class="card map"><div class="head"><a href="https://maptap.gg/home" target="_blank" rel="noopener noreferrer" aria-label="Play MapTap (opens in a new tab)">📍 MapTap<span aria-hidden="true">↗</span></a></div><div class="body"><div class="r compare"><span></span><b>Dave</b><b>Anthony</b></div><div class="r compare"><span>Latest</span><b id="map-latest">–</b><b id="anthony-map-latest">–</b></div><div class="foot">📍 Points tracker</div></div></div>
-<div class="card midi"><div class="head"><a href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer" aria-label="Play Connections (opens in a new tab)">🟪 Connections<span aria-hidden="true">↗</span></a></div><div class="body"><div class="r compare"><span></span><b>Dave</b><b>Anthony</b></div><div class="r compare"><span>Latest mistakes</span><b id="connections-latest">–</b><b id="anthony-connections-latest">–</b></div><div class="foot">Perfect solves tracked</div></div></div></section>
+<div class="card midi"><div class="head"><a href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer" aria-label="Play Connections (opens in a new tab)">🟪 Connections<span aria-hidden="true">↗</span></a></div><div class="body"><div class="r compare"><span></span><b>Dave</b><b>Anthony</b></div><div class="r compare"><span>Latest mistakes</span><b id="connections-latest">–</b><b id="anthony-connections-latest">–</b></div><div class="foot">Perfect solves tracked</div></div></div>
+<div class="card long"><div class="head"><a href="https://lowball.clubpark.app/" target="_blank" rel="noopener noreferrer" aria-label="Play Lowball (opens in a new tab)">⚽ Lowball<span aria-hidden="true">↗</span></a></div><div class="body"><div class="r compare"><span></span><b>Dave</b><b>Anthony</b></div><div class="r compare"><span>Latest</span><b id="lowball-latest">–</b><b id="anthony-lowball-latest">–</b></div><div class="r compare"><span>Best</span><b id="lowball-best">–</b><b id="anthony-lowball-best">–</b></div><div class="foot">⚽ Lower points are better</div></div></div></section>
 
 <section class="grid" id="trend">
 <div class="panel"><h2>Mini vs Midi Trend</h2><p class="sub">Last 30 days in seconds · Mini in blue, Midi in violet</p><svg id="chart" class="chart" viewBox="0 0 900 280" preserveAspectRatio="none"></svg></div>
@@ -46,7 +48,7 @@ a{color:inherit}.shell{display:grid;grid-template-columns:220px 1fr;min-height:1
 
 <section class="grid" id="consistency">
 <div class="panel"><h2>Daily Consistency</h2><p class="sub">Scores logged each day · last 70 days</p><div class="heat" id="heat"></div></div>
-<div class="panel pbs" id="pbs"><h2>Personal Bests</h2><p class="sub">The wall of tiny triumphs</p><div class="pb"><span>NYT Mini</span><b id="pb-mini">–</b></div><div class="pb"><span>NYT Midi</span><b id="pb-midi">–</b></div><div class="pb"><span>Wordle</span><b id="pb-wordle">–</b></div><div class="pb"><span>Longshots</span><b id="pb-long">–</b></div><div class="pb"><span>Krillion</span><b id="pb-krill">–</b></div></div></section>
+<div class="panel pbs" id="pbs"><h2>Personal Bests</h2><p class="sub">The wall of tiny triumphs</p><div class="pb"><span>NYT Mini</span><b id="pb-mini">–</b></div><div class="pb"><span>NYT Midi</span><b id="pb-midi">–</b></div><div class="pb"><span>Wordle</span><b id="pb-wordle">–</b></div><div class="pb"><span>Longshots</span><b id="pb-long">–</b></div><div class="pb"><span>Krillion</span><b id="pb-krill">–</b></div><div class="pb"><span>Lowball</span><b id="pb-lowball">–</b></div></div></section>
 <div class="sync">Loading scores…</div>
 </main></div>
 <script>(async () => {
@@ -58,24 +60,24 @@ const res=await fetch('/api/scores',{cache:'no-store'});if(!res.ok)throw Error('
 const day=s=>{const m=String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?Date.UTC(+m[3],+m[2]-1,+m[1])/86400000:Math.floor(Date.parse(s)/86400000);};
 const valid=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v));
 const series=(a,key,filter=()=>true)=>a.filter(r=>filter(r)&&valid(r[key])&&Number.isFinite(day(r.date))).map(r=>({t:day(r.date),v:Number(r[key])})).sort((a,b)=>a.t-b.t);
-const groups={mini:series(d.crosswords,'seconds',r=>r.puzzle.toLowerCase()==='mini'&&Number(r.seconds)>0),midi:series(d.crosswords,'seconds',r=>r.puzzle.toLowerCase()==='midi'&&Number(r.seconds)>0),wordle:series(d.wordle,'attempts',r=>Number(r.attempts)>=0&&Number(r.attempts)<=6),krill:series(d.webGames,'krillion'),long:series(d.webGames,'longshots'),far:series(d.webGames,'farflung'),map:series(d.webGames,'maptap'),connections:series(d.webGames,'connections')};
+const groups={mini:series(d.crosswords,'seconds',r=>r.puzzle.toLowerCase()==='mini'&&Number(r.seconds)>0),midi:series(d.crosswords,'seconds',r=>r.puzzle.toLowerCase()==='midi'&&Number(r.seconds)>0),wordle:series(d.wordle,'attempts',r=>Number(r.attempts)>=0&&Number(r.attempts)<=6),krill:series(d.webGames,'krillion'),long:series(d.webGames,'longshots'),far:series(d.webGames,'farflung'),map:series(d.webGames,'maptap'),connections:series(d.webGames,'connections'),lowball:series(d.webGames,'lowball')};
 const last=Math.max(...Object.values(groups).flat().map(r=>r.t));if(!Number.isFinite(last))throw Error('No valid scores');
 const num=v=>v==null?'–':String(v),dur=v=>v==null?'–':Math.floor(Math.round(v)/60)+':'+String(Math.round(v)%60).padStart(2,'0'),w=v=>v==null?'–':(v||'X')+'/6';
-const fm={mini:dur,midi:dur,wordle:w,krill:num,long:v=>v==null?'–':v+' yds',far:v=>v==null?'–':v+'/500 km',map:num,connections:num};
-for(const [k,a] of Object.entries(groups)){write(k+'-latest',fm[k](a.at(-1)?.v));if(['mini','midi','wordle','long','krill'].includes(k)){const vals=a.map(r=>r.v).filter(v=>k!=='wordle'||v>0);const best=vals.length?(['mini','midi','wordle'].includes(k)?Math.min(...vals):Math.max(...vals)):null;write(k+'-best',fm[k](best));write('pb-'+k,fm[k](best));}if(['mini','midi','wordle'].includes(k)){const recent=a.filter(r=>r.t>=last-29&&(k!=='wordle'||r.v>0));const avg=recent.length?recent.reduce((s,r)=>s+r.v,0)/recent.length:null;write(k+'-avg',k==='wordle'?(avg==null?'–':avg.toFixed(1)):dur(avg));}}
+const fm={mini:dur,midi:dur,wordle:w,krill:num,long:v=>v==null?'–':v+' yds',far:v=>v==null?'–':v+'/500 km',map:num,connections:num,lowball:num};
+for(const [k,a] of Object.entries(groups)){write(k+'-latest',fm[k](a.at(-1)?.v));if(['mini','midi','wordle','long','krill','lowball'].includes(k)){const vals=a.map(r=>r.v).filter(v=>k!=='wordle'||v>0);const best=vals.length?(['mini','midi','wordle','lowball'].includes(k)?Math.min(...vals):Math.max(...vals)):null;write(k+'-best',fm[k](best));write('pb-'+k,fm[k](best));}if(['mini','midi','wordle'].includes(k)){const recent=a.filter(r=>r.t>=last-29&&(k!=='wordle'||r.v>0));const avg=recent.length?recent.reduce((s,r)=>s+r.v,0)/recent.length:null;write(k+'-avg',k==='wordle'?(avg==null?'–':avg.toFixed(1)):dur(avg));}}
 try {
 const lr=await fetch('/api/league',{cache:'no-store'});if(!lr.ok)throw Error('League unavailable');const ld=await lr.json();
 const today=day(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()));
-const games=[['Wordle','wordle'],['Krillion','krill'],['Longshots','long'],['Farflung','far'],['MapTap','map']];
+const games=[['Wordle','wordle'],['Krillion','krill'],['Longshots','long'],['Farflung','far'],['MapTap','map'],['Lowball','lowball']];
 let dw=0,aw=0;
 const rows=games.map(([name,k])=>{
 const a=ld.results.filter(r=>String(r.player).toLowerCase()==='anthony'&&String(r.game).toLowerCase()===name.toLowerCase()&&valid(r.score)&&Number.isFinite(day(r.date))).map(r=>({t:day(r.date),v:Number(r.score)})).sort((a,b)=>a.t-b.t);
 const x=groups[k].filter(r=>r.t===today).at(-1)?.v,y=a.filter(r=>r.t===today).at(-1)?.v;
 const rank=v=>k==='wordle'&&v===0?7:v;
-const winner=x==null||y==null?'Pending':x===y?'Tie':(k==='wordle'?rank(x)<rank(y):x>y)?'Dave':'Anthony';
+const winner=x==null||y==null?'Pending':x===y?'Tie':(['wordle','lowball'].includes(k)?rank(x)<rank(y):x>y)?'Dave':'Anthony';
 if(winner==='Dave')dw++;if(winner==='Anthony')aw++;
 const put=(suffix,v)=>{const el=document.getElementById('anthony-'+k+'-'+suffix);if(el)el.textContent=v;};
-put('latest',fm[k](a.at(-1)?.v));const vals=a.map(r=>r.v).filter(v=>k!=='wordle'||v>0);put('best',fm[k](vals.length?(k==='wordle'?Math.min(...vals):Math.max(...vals)):null));
+put('latest',fm[k](a.at(-1)?.v));const vals=a.map(r=>r.v).filter(v=>k!=='wordle'||v>0);put('best',fm[k](vals.length?(['wordle','lowball'].includes(k)?Math.min(...vals):Math.max(...vals)):null));
 const recent=a.filter(r=>r.t>=today-29&&r.t<=today&&r.v>0);put('avg',recent.length?(recent.reduce((s,r)=>s+r.v,0)/recent.length).toFixed(1):'–');
 const dates=new Set(a.map(r=>r.t));let n=0,t=a.at(-1)?.t;while(dates.has(t)){n++;t--;}put('streak',n+' days');
 return '<tr>'+[name,x??'Awaiting',y??'Awaiting',winner].map(v=>'<td style="padding:10px 4px;border-bottom:1px solid #26364d">'+v+'</td>').join('')+'</tr>';
